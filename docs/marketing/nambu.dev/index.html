@@ -54,7 +54,7 @@
 <h2  data-ja="短いコードで文章を取り出す" data-en="Extract text with a few lines">Extract text with a few lines</h2>
 <div class="code-grid"><article>
 <h3  data-ja="文書を読み込む" data-en="Read a document">Read a document</h3>
-<pre tabindex="0"><code><span class="kw">import</span> Foundation
+<pre tabindex="0" role="region" aria-label="Swift code example: Read a document" data-ja-label="Swift のコード例: 文書を読み込む" data-en-label="Swift code example: Read a document"><code><span class="kw">import</span> Foundation
 <span class="kw">import</span> SwiftDocuments
 
 <span class="kw">let</span> url = URL(fileURLWithPath: <span class="str">"report.docx"</span>)
@@ -65,7 +65,7 @@ print(result.document.plainText)
     print(warning.message)
 }</code></pre></article><article>
 <h3  data-ja="本文をブロックごとに処理する" data-en="Process the body one block at a time">Process the body one block at a time</h3>
-<pre tabindex="0"><code><span class="kw">import</span> Foundation
+<pre tabindex="0" role="region" aria-label="Swift code example: Process the body one block at a time" data-ja-label="Swift のコード例: 本文をブロックごとに処理する" data-en-label="Swift code example: Process the body one block at a time"><code><span class="kw">import</span> Foundation
 <span class="kw">import</span> SwiftDocuments
 
 <span class="kw">let</span> url = URL(fileURLWithPath: <span class="str">"report.docx"</span>)
@@ -79,7 +79,7 @@ print(result.blocksRead)</code></pre></article></div>
 <div class="setup"><div>
 <p  data-ja="公開リポジトリのv1.1以降を指定します。" data-en="Depend on version 1.1.0 or later from the public repository.">Depend on version 1.1.0 or later from the public repository.</p>
 <p  data-ja="Package.swift の dependencies とターゲットの dependencies に追加してください。" data-en="Add the package to dependencies and its product to your target dependencies.">Add the package to dependencies and its product to your target dependencies.</p>
-</div><pre tabindex="0"><code>// Package.swift
+</div><pre tabindex="0" role="region" aria-label="Package.swift snippet" data-ja-label="Package.swift の記述" data-en-label="Package.swift snippet"><code>// Package.swift
 dependencies: [
     .package(
         url: "https://github.com/nanbu/SwiftDocuments.git",
@@ -127,6 +127,7 @@ function detectLang(){for(const value of navigator.languages||[navigator.languag
 function initialLang(){try{const saved=localStorage.getItem(STORAGE_KEY);if(saved==='ja'||saved==='en')return saved;}catch{}return detectLang();}
 function setLang(language,persist){document.documentElement.lang=language;document.title=metadata[language].title;document.querySelector('meta[name="description"]').content=metadata[language].description;document.querySelector('meta[property="og:title"]').content=metadata[language].title;document.querySelector('meta[property="og:description"]').content=metadata[language].description;
 document.querySelectorAll('[data-ja][data-en]').forEach(element=>{element.innerHTML=element.getAttribute('data-'+language);});
+document.querySelectorAll('[data-ja-label][data-en-label]').forEach(element=>element.setAttribute('aria-label',element.getAttribute('data-'+language+'-label')));
 document.querySelectorAll('[data-set-lang]').forEach(button=>{button.setAttribute('aria-pressed',String(button.getAttribute('data-set-lang')===language));button.disabled=false;});
 if(persist){try{localStorage.setItem(STORAGE_KEY,language);}catch{}}}
 document.querySelectorAll('[data-set-lang]').forEach(button=>button.addEventListener('click',()=>setLang(button.getAttribute('data-set-lang'),true)));
