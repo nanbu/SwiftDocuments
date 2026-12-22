@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Verify generated packages independently; optionally read them with LibreOffice.
 
-Requires a built swiftdoc CLI. All source text is fictional. No producer output
+Builds the release swiftdoc CLI first, so a stale binary is never verified; pass
+--swiftdoc to check an existing one. All source text is fictional. No producer output
 is installed into the repository. Pages application verification is a separate
 manual open/display check, not inferred from ZIP or self-read checks.
 """
 import argparse
+from datetime import datetime
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,18 +17,30 @@ import xml.etree.ElementTree as ET
 SOURCE = "# Fictional writing probe\n\n日本語 😀 **bold** *italic* [Link](https://example.invalid)\n\n3. Three\n4. Four\n\n```\nLiteral *code*\n```\n\nLast line  \nsecond line\n"
 
 
+def build_swiftdoc(root):
+    command = ['swift', 'build', '-c', 'release', '--product', 'swiftdoc']
+    if subprocess.run(command, cwd=root).returncode != 0:
+        raise SystemExit('swift build failed; an older binary is not verified')
+    shown = subprocess.run(['swift', 'build', '-c', 'release', '--show-bin-path'], cwd=root, check=True, capture_output=True, text=True)
+    return Path(shown.stdout.strip()) / 'swiftdoc'
+
+
 def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--swiftdoc', type=Path, default=root / '.build/release/swiftdoc')
+    parser.add_argument('--swiftdoc', type=Path, help='verify this existing binary instead of building one')
     parser.add_argument('--soffice', type=Path)
     args = parser.parse_args()
+    swiftdoc = (args.swiftdoc or build_swiftdoc(root)).resolve()
+    if not swiftdoc.is_file():
+        raise SystemExit(f'swiftdoc not found: {swiftdoc}')
+    print(f'swiftdoc: {swiftdoc} (modified {datetime.fromtimestamp(swiftdoc.stat().st_mtime):%Y-%m-%d %H:%M:%S})')
     with tempfile.TemporaryDirectory(prefix='swiftdoc-writing-') as work:
         work = Path(work)
         source = work / 'fictional.md'; source.write_text(SOURCE)
         for kind in ('docx', 'docm', 'odt', 'pages'):
             output = work / ('probe.' + kind)
-            subprocess.run([str(args.swiftdoc), 'convert', str(source), str(output)], check=True, capture_output=True)
+            subprocess.run([str(swiftdoc), 'convert', str(source), str(output)], check=True, capture_output=True)
             with zipfile.ZipFile(output) as archive:
                 assert archive.testzip() is None
                 for name in archive.namelist():
