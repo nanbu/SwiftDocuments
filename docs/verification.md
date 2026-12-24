@@ -37,8 +37,9 @@ Pages attachment regressions also exercise sparse and wide tile offsets, exact d
 
 ## Basic writing and Markdown verification
 
-Run the baseline tests/release build and `scripts/verify-basic-writing.py` with a
-built CLI. With `--soffice`, the script independently opens generated DOCX,
+Run the baseline tests and `scripts/verify-basic-writing.py`. The script builds
+the release `swiftdoc` CLI itself and stops if that build fails, so a stale binary
+is never verified; pass `--swiftdoc` to check an existing one. With `--soffice`, the script independently opens generated DOCX,
 DOCM and ODT in LibreOffice and checks Japanese/emoji, text, list items and code.
 It also checks ZIP CRCs, generated XML, macro-enabled MIME without fabricated VBA,
 and the first stored ODT mimetype entry. It uses fictional input in a temporary
