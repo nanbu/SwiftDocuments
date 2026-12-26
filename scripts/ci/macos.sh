@@ -1,5 +1,5 @@
 #!/bin/bash
-# macOS: the checks of the macos job in .github/workflows/ci.yml.
+# macOS: build, test and the contract checks.
 set -euo pipefail
 swift --version
 swift test

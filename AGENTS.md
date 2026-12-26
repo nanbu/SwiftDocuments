@@ -8,4 +8,5 @@
 - Run `scripts/check-contract.py` to detect differences between the README support table and implementation evidence.
 - Report time and memory for the same performance operation. Do not claim support for unmeasured environments or behavior.
 - Keep public documentation in English. Exclude private development logs, reports, credentials and machine-specific configuration.
+- The checks are `scripts/ci/*.sh`, which the maintainer runs on a Mac before merging; there is no hosted runner. The API reference is published from the `gh-pages` branch.
 - Publish or release only when requested. Use Conventional Commits.

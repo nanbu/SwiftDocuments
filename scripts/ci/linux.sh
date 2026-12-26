@@ -1,5 +1,5 @@
 #!/bin/bash
-# Linux: the checks of the linux job in .github/workflows/ci.yml, on the oldest and newest supported Swift.
+# Linux, on the oldest and newest supported Swift.
 # image: swift:6.2-noble swift:6.4-noble
 set -euo pipefail
 apt-get -qq update
