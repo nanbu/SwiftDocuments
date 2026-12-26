@@ -21,9 +21,9 @@ Run from the package root. Empty evaluation sets are failures.
 | API reference | `scripts/build-docs.sh` | Fresh library-only compiler graphs with explicit re-export inclusion, public access only, every explicit symbol is rendered, deterministic English API inventory, required entry points and guide pages, no local home paths in output; DocC warnings fail |
 | API detector | `python3 scripts/check-api-reference.py --self-test` | Missing rendered symbol, empty graph / output and local-path leak |
 
-CI runs behavioral, release and publication checks on macOS and on Linux with Swift 6.2.4 and 6.4.1. Local macOS validation also uses Apple Swift 6.4. The library compiles for the arm64 iOS 17 target; device/simulator execution is not yet verified. DocC builds and deploys separately on macOS. Producer regeneration needs python-docx / LibreOffice, but test execution does not. Public-content checks supplement human review; they are not a general-purpose secret scanner.
+Before merging, the maintainer runs behavioral, release and publication checks (`scripts/ci/`) on a Mac: on macOS and in Linux containers with Swift 6.2 and 6.4. Local macOS validation also uses Apple Swift 6.4. The library compiles for the arm64 iOS 17 target; device/simulator execution is not yet verified. DocC builds on macOS, and the maintainer publishes it to the `gh-pages` branch. Producer regeneration needs python-docx / LibreOffice, but test execution does not. Public-content checks supplement human review; they are not a general-purpose secret scanner.
 
-The Linux Actions container trusts only its checked-out workspace for Git ownership checks. DocC queries the current module path and invokes the library symbol extractor with explicit re-export inclusion; no test-runner graph is needed.
+The Linux container trusts only its checked-out workspace for Git ownership checks. DocC queries the current module path and invokes the library symbol extractor with explicit re-export inclusion; no test-runner graph is needed.
 
 ## Extended format reading
 

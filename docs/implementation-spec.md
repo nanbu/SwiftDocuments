@@ -255,7 +255,7 @@ Images resolve resource identifiers through Metadata.iwa data-info entries to ex
 - [Microsoft: chart cache values](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.drawing.charts.numberingcache?view=openxml-3.0.1).
 - [Microsoft: canvas background and whole-object line formatting](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/c62c9d58-77b1-426f-b11d-9a6f877e7491) and [Word shape connector properties](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.office2010.word.drawingshape.wordprocessingshape?view=openxml-3.0.1).
 - Hand-built synthetic fixtures target specification boundaries. Independent python-docx and LibreOffice producer fixtures verify interoperability; provenance is recorded beside them.
-- `swift test`, release builds and support / public-content checks run in CI on macOS and Linux.
+- `swift test`, release builds and support / public-content checks run on macOS and Linux before merging (`scripts/ci/`).
 - Benchmark both time and memory; untested environments are not called verified.
 
 ## Publication and documentation
@@ -264,7 +264,7 @@ Only reusable implementation, tests, synthetic fixtures, English documentation a
 
 Version 1.0 stabilizes the documented reading API under semantic versioning. Partial projections and raw-only features remain explicit in the support ledger; version 1.0 does not promise complete Office/ODF/Pages interpretation, writing or rendering. Public API changes after 1.0 follow semantic versioning, with additive improvements allowed in minor releases.
 
-The API reference is built with DocC from public compiler symbol graphs. All six library modules and the umbrella's convenience extensions are included. CI publishes only the generated documentation artifact to GitHub Pages. Build outputs and symbol graph source paths are not committed.
+The API reference is built with DocC from public compiler symbol graphs. All six library modules and the umbrella's convenience extensions are included. The maintainer publishes only the generated documentation to GitHub Pages, from the `gh-pages` branch. Build outputs and symbol graph source paths are not committed.
 
 An English Markdown API inventory is generated from those compiler graphs, with deterministic ordering and declarations rather than a manually maintained list. Executable examples are separate local Swift packages using the public products; their documented commands compile and run against synthetic inputs.
 
