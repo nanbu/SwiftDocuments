@@ -17,9 +17,9 @@
 <p class="lead" data-ja="Word の DOCX / DOCM を読み、文章・書式・表などを Swift の値型で扱うライブラリです。ファイル形式が違っても同じモデルで扱えます（ODT と Pages は一部対応）。" data-en="Read Word DOCX / DOCM files and work with their text, formatting and tables as Swift value types. It reads different file formats into one common model, with partial ODT and Pages support.">Read Word DOCX / DOCM files and work with their text, formatting and tables as Swift value types. It reads different file formats into one common model, with partial ODT and Pages support.</p>
 <p class="development-note" data-ja="v1.1.0を公開。Markdown読み込みと各形式への基本保存を追加しました。" data-en="Version 1.1.0 adds Markdown subset reading and basic document writing.">Version 1.1.0 adds Markdown subset reading and basic document writing.</p>
 <div class="actions">
-<a class="textlink" href="https://github.com/nanbu/SwiftDocuments/releases/tag/v1.1.0" data-ja="v1.1.0 リリース ↗" data-en="v1.1.0 release ↗">v1.1.0 release ↗</a>
 <a class="btn" href="#examples" data-ja="コードを見る ↓" data-en="See the code ↓">See the code ↓</a>
 <a class="textlink" href="https://nanbu.github.io/SwiftDocuments/" data-ja="API リファレンス ↗" data-en="API reference ↗">API reference ↗</a>
+<a class="textlink" href="https://github.com/nanbu/SwiftDocuments/releases/tag/v1.1.0" data-ja="v1.1.0 リリース ↗" data-en="v1.1.0 release ↗">v1.1.0 release ↗</a>
 </div></div><div class="hero-art" aria-hidden="true"><div class="document-preview"><small>report.docx</small>
 <h3  data-ja="月次レポート" data-en="Monthly report">Monthly report</h3>
 <p  data-ja="見出しと本文を、段落として読み込む。" data-en="Read headings and body text as paragraphs.">Read headings and body text as paragraphs.</p>
@@ -96,16 +96,20 @@ dependencies: [
 <th scope="col" role="columnheader" data-ja="内容" data-en="Details">Details</th>
 </tr></thead><tbody role="rowgroup">
 <tr role="row"><td role="cell">DOCX / DOCM</td>
-<td role="cell" data-ja="読取実装あり" data-en="Reader implemented">Reader implemented</td>
+<td role="cell" data-ja="読み取り・基本保存" data-en="Read, basic writing">Read, basic writing</td>
 <td role="cell" data-ja="Word の文書形式です。DOCM 内のマクロは実行しません。" data-en="Word document formats. Macros in DOCM files are never executed.">Word document formats. Macros in DOCM files are never executed.</td>
 </tr>
 <tr role="row"><td role="cell">ODT</td>
-<td role="cell" data-ja="一部の読取実装あり" data-en="Partial reader implemented">Partial reader implemented</td>
+<td role="cell" data-ja="一部の読み取り・基本保存" data-en="Partial read, basic writing">Partial read, basic writing</td>
 <td role="cell" data-ja="本文・書式・表・画像参照、ヘッダー・フッターや注釈などを読み取ります。LibreOffice 由来の文書でも検証しています。" data-en="Reads text, formatting, tables, image references, and headers, footers, notes and comments. Tested with documents created in LibreOffice.">Reads text, formatting, tables, image references, and headers, footers, notes and comments. Tested with documents created in LibreOffice.</td>
 </tr>
 <tr role="row"><td role="cell">Pages</td>
-<td role="cell" data-ja="一部の読取実装あり" data-en="Partial reader implemented">Partial reader implemented</td>
+<td role="cell" data-ja="一部の読み取り・本文のみ保存" data-en="Partial read, body-text writing">Partial read, body-text writing</td>
 <td role="cell" data-ja="現行 IWA 形式の本文・基本書式・ヘッダーとフッター・本文中の表と画像を読み取ります。Pages Creator Studio 15.4で架空のDOCXを読み込み、保存した文書を検証しています。複雑な配置や書式は一部未対応です。" data-en="Reads body text, basic formatting, headers, footers, anchored tables and inline images from modern (IWA) Pages files. Tested with a sample DOCX file imported and saved in Pages Creator Studio 15.4. Complex layout and formatting are only partly supported.">Reads body text, basic formatting, headers, footers, anchored tables and inline images from modern (IWA) Pages files. Tested with a sample DOCX file imported and saved in Pages Creator Studio 15.4. Complex layout and formatting are only partly supported.</td>
+</tr>
+<tr role="row"><td role="cell">Markdown</td>
+<td role="cell" data-ja="一部の読み取り" data-en="Partial read">Partial read</td>
+<td role="cell" data-ja="Markdown の一部を読み取ります。Markdown への書き出しには対応していません。" data-en="Reads a subset of Markdown. Writing Markdown is not supported.">Reads a subset of Markdown. Writing Markdown is not supported.</td>
 </tr>
 </tbody></table></div>
 <p class="fineprint" data-ja="v1.1はMarkdownの一部読み込みとDOCX・DOCM・ODTへの基本保存を追加。Pages保存は本文テキストのみです。元の画像などや高度な内容は警告付きで省略します。Markdown書き出し・描画・レイアウト・旧.doc・暗号化文書は未対応です。" data-en="Version 1.1 adds Markdown subset reading and basic DOCX, DOCM and ODT writing. Pages writing supports body text only. Images and other files from the source document and advanced content are left out, with a warning. Markdown writing, rendering and layout, legacy .doc and encrypted documents remain unsupported.">Version 1.1 adds Markdown subset reading and basic DOCX, DOCM and ODT writing. Pages writing supports body text only. Images and other files from the source document and advanced content are left out, with a warning. Markdown writing, rendering and layout, legacy .doc and encrypted documents remain unsupported.</p>
@@ -115,6 +119,7 @@ dependencies: [
 <a href="https://nanbu.github.io/SwiftDocuments/" data-ja="API リファレンス ↗" data-en="API reference ↗">API reference ↗</a>
 <a href="https://github.com/nanbu/SwiftDocuments#support" data-ja="詳しい対応範囲 ↗" data-en="Support details ↗">Support details ↗</a>
 <a href="/swiftsheets/" data-ja="SwiftSheets →" data-en="SwiftSheets →">SwiftSheets →</a>
+<a href="/swiftslides/" data-ja="SwiftSlides →" data-en="SwiftSlides →">SwiftSlides →</a>
 </div></section></main><footer class="footer"><span>© 2026 Shinichi Nambu</span>
 <a href="/" data-ja="← nambu.dev のすべての製品" data-en="← All products on nambu.dev">← All products on nambu.dev</a>
 </footer></div>
